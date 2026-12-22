@@ -20,7 +20,7 @@ source.enable = function (conf, settings, savedState) {
 };
 
 source.saveState = function () {
-    return "";
+    return JSON.stringify({});
 };
 
 // ---------------------------------------------------------------- home / search
