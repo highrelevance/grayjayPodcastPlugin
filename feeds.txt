@@ -1,0 +1,6 @@
+# Podcast RSS feeds for the plugin's Home tab - one URL per line.
+# Lines starting with # are ignored. Edit this file on GitHub to change your Home feed.
+# Example:
+# https://feeds.example.com/my-podcast.xml
+https://feeds.simplecast.com/PpzWFGhg
+https://www.thisamericanlife.org/podcast/rss.xml

@@ -7,10 +7,10 @@
   "sourceUrl": "https://raw.githubusercontent.com/highrelevance/grayjayPodcastPlugin/main/PodcastRSSConfig.json",
   "repositoryUrl": "https://github.com/highrelevance/grayjayPodcastPlugin",
   "scriptUrl": "./PodcastRSSScript.js",
-  "version": 2,
+  "version": 3,
   "iconUrl": "./icon.png",
   "id": "6f1d0c2e-3b7a-4c58-9d2e-5a8b1e7c4f90",
-  "scriptSignature": "TtCQt8FYKJRCC1s2EcYjQ7NbSIjnAgtFRY7u+q2wKoonMlMN1b1TSIGh0tv6iXyPhQwSJwkmp8xa6qjJaxUbsuu5CEWdqHjzPOMGFh9iZNmXY71QOQR14Cvr4VAwOxHKIDld1Le2C6nE7JDzjj0zTCPcupZncjtC+2i0CdOHN2B94VlHlq08krXNjqNCrd1nLCIcbbbgDHWIP5LHiaP0++8S1nYc+BElzcMtbCBoZeiKozhrtdPynkDk/mncpM2m3y7RIzsp011UY+9etaOy+c+x4kBuE8IQFRWnNRRbu4606R04ZoKeKJq3qBAsnG00Qsrq/itD5x1UvAJ14CU75Q==",
+  "scriptSignature": "Wub2KxhSNBnRRBXs92BOTf0UYBcvYVdlo0HuUpgzvn4uIN0HZ0ppMr+6cUzPgi6FjhDJRq2pFBv3RYScGJNM0ImvbESz9UVDhC3dtPBs53vaXhaPU9B8bJ9N+v/8aBJtPHoWzhdt/7FiyOf+fj7UPnHDmMhjuUTNyEPy3NNGxK6WTIEfuSxAY9GJba/Aid2n73O1pRy7lNhIOCeDpVmBO9SMOF0uUWZv4RlmhNeJoswv7djYnsdA0Xnmy4X7sKXOjuUXPbs+GVGS+0Vp5urnb5dAs7d1u5MKYMDUufcJnKO2VDFkYunBgRMPSTolYb1mDapAR1Ia3lGdZ5z+RmHXBQ==",
   "scriptPublicKey": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnlPj/QxRCGTCTKeugnDpqmxixN67pUxOf3grjpMNLZxyJFie65xET+oCnrssE8thkDnzOEqS+T2sywauDotyH+dmRgtuFGlkZddMxQO0O9WQSzR+1/9Mtjt+pUFD8/icE3u93fk4DYBi4pEiiUVHXC1KrgeMbO+dis6jemGQNfFwartwInd6GLoCj5tIz74RmMp2L2ICfIZOVmIxoWAiNQjqe7Wj496Z7E04ZpycvqWTQTzsIHVdLGFc1DX4eaXsaNu97I+IklZIAYEh4FKEC/ZXy/oIJmMUntOf7FjG1DwdBLid4FxPAjT53neaN0B8C6EiEoRqsacAmUa38qeCTQIDAQAB",
   "packages": [
     "Http"
@@ -19,21 +19,16 @@
   "allowUrls": [
     "everywhere"
   ],
-  "settings": [
-    {
-      "variable": "feedUrls",
-      "name": "Podcast feed URLs",
-      "description": "RSS feed URLs for this source's Home tab, separated by spaces, commas or new lines. You can also subscribe to any feed by pasting its URL into Grayjay's search.",
-      "type": "string",
-      "default": ""
-    }
-  ],
+  "settings": [],
   "changelog": {
     "1": [
       "Initial release: podcast RSS feeds as channels, audio playback, home feed from settings."
     ],
     "2": [
       "Fix plugin failing to load: saveState now returns valid JSON."
+    ],
+    "3": [
+      "Fix load error caused by an empty text setting; Home feed now reads feeds.txt from the repo."
     ]
   }
 }

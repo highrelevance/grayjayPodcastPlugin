@@ -1,22 +1,44 @@
 // Podcast RSS plugin for Grayjay
 // Each podcast feed is exposed as a channel. Subscribe to a feed in Grayjay and its
-// episodes show up in your subscription feed. Feeds listed in the plugin settings also
-// populate this source's Home tab.
+// episodes show up in your subscription feed. Feeds listed in feeds.txt (in the plugin
+// repo) populate this source's Home tab.
 
 const PLATFORM = "PodcastRSS";
 const PAGE_SIZE = 25;
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const EP_MARK = "#ep=";
 
+// Feeds for the Home tab are listed one per line in feeds.txt in the plugin repo
+// (lines starting with # are ignored). Edit that file on GitHub to change your Home feed.
+const FEEDS_FILE_URL = "https://raw.githubusercontent.com/highrelevance/grayjayPodcastPlugin/main/feeds.txt";
+
 let PLUGIN_ID = "";
-let FEED_URLS = [];
+let feedListCache = null;
 const feedCache = {};
+
+function feedUrlList() {
+    if (feedListCache) return feedListCache;
+    let urls = [];
+    try {
+        const resp = http.GET(FEEDS_FILE_URL, { "User-Agent": "Mozilla/5.0 (Grayjay Podcast RSS plugin)" }, false);
+        if (resp.isOk) {
+            urls = parseUrlList(resp.body.split(/\r?\n/).filter(function (l) {
+                return l.trim().charAt(0) !== "#";
+            }).join("\n"));
+        } else {
+            log("feeds.txt request failed: " + resp.code);
+        }
+    } catch (e) {
+        log("Could not load feeds.txt: " + e);
+    }
+    feedListCache = urls;
+    return urls;
+}
 
 // ---------------------------------------------------------------- lifecycle
 
 source.enable = function (conf, settings, savedState) {
     PLUGIN_ID = (conf && conf.id) || (typeof config !== "undefined" && config.id) || "";
-    FEED_URLS = parseUrlList(settings && settings.feedUrls);
 };
 
 source.saveState = function () {
@@ -27,7 +49,7 @@ source.saveState = function () {
 
 source.getHome = function (continuationToken) {
     const offset = continuationToken ? parseInt(continuationToken, 10) || 0 : 0;
-    return episodesPager(loadAllEpisodes(FEED_URLS), offset, { kind: "home" });
+    return episodesPager(loadAllEpisodes(feedUrlList()), offset, { kind: "home" });
 };
 
 source.searchSuggestions = function (query) {
@@ -52,7 +74,7 @@ source.search = function (query, type, order, filters, continuationToken) {
     }
 
     const needle = q.toLowerCase();
-    const matches = loadAllEpisodes(FEED_URLS).filter(function (ep) {
+    const matches = loadAllEpisodes(feedUrlList()).filter(function (ep) {
         return ep.title.toLowerCase().indexOf(needle) !== -1 ||
             ep.feed.title.toLowerCase().indexOf(needle) !== -1;
     });
@@ -69,7 +91,7 @@ source.getSearchChannelContentsCapabilities = function () {
 
 source.searchChannels = function (query, continuationToken) {
     const q = (query || "").trim();
-    const urls = looksLikeUrl(q) ? [q] : FEED_URLS;
+    const urls = looksLikeUrl(q) ? [q] : feedUrlList();
     const channels = [];
     urls.forEach(function (url) {
         try {
@@ -88,7 +110,7 @@ source.searchChannels = function (query, continuationToken) {
 
 source.isChannelUrl = function (url) {
     if (!url || url.indexOf(EP_MARK) !== -1) return false;
-    if (FEED_URLS.indexOf(url) !== -1) return true;
+    if (feedListCache && feedListCache.indexOf(url) !== -1) return true;
     return /^https?:\/\//i.test(url) &&
         /(\.rss(\?|$)|\.xml(\?|$)|\/rss(\/|\?|$)|\/feed(\/|\.xml|\?|$)|feeds?\.|\/podcasts?\/|rss\.)/i.test(url);
 };
